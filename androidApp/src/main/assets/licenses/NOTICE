@@ -1,0 +1,14 @@
+Rymosh is licensed under GPL-3.0 (see LICENSE).
+
+It includes or links the following third-party software. Full license texts
+and sources are listed in licenses/README.md:
+
+- FFmpeg - LGPL-2.1+ / GPL-2.0+ depending on the build
+- x264 - GPL-2.0
+- FFglitch - LGPL-2.1
+- QuickJS - MIT
+- ncnn - BSD-3-Clause (Copyright Tencent)
+- glslang - BSD-3-Clause
+- RIFE 4.6 model and inference - MIT (https://github.com/nihui/rife-ncnn-vulkan)
+- stb_image - MIT
+- ImageUpscale - MIT (speed mode Lanczos resize)

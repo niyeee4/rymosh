@@ -1,0 +1,31 @@
+# Gradle / Android
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Native build outputs / vendored sources
+third_party/
+native/build/
+native/rife-core/target/
+androidApp/src/main/jniLibs/
+androidApp/src/main/assets/models/
+
+# Secrets
+keystore/
+keystore.properties
+
+# OS
+.DS_Store
+
+# Host test harness
+native/hosttest/build/
+dist/
+
+# IDE / tooling
+.kotlin/
+*.log

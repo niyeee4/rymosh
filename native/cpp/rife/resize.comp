@@ -1,0 +1,98 @@
+// Lanczos resize for packed RGB images (speed mode).
+// Ported from the Lanczos upscaling idea used by Domqwerty/ImageUpscale.
+// Run twice (horizontal, then vertical) for separable filtering.
+
+#version 450
+
+#extension GL_EXT_shader_8bit_storage: require
+
+layout (binding = 0) readonly buffer bottom_blob { uint8_t bottom_blob_data[]; };
+layout (binding = 1) writeonly buffer top_blob { uint8_t top_blob_data[]; };
+
+layout (push_constant) uniform parameter
+{
+    int inw;
+    int inh;
+    int outw;
+    int outh;
+    float src_x;
+    float src_y;
+} p;
+
+const float PI = 3.141592653589793;
+
+float lanczos(float x)
+{
+    x = abs(x);
+    if (x < 1e-6) return 1.0;
+    if (x >= 3.0) return 0.0;
+    float px = PI * x;
+    return (sin(px) / px) * (sin(px / 3.0) / (px / 3.0));
+}
+
+vec3 fetch_pixel(int x, int y)
+{
+    x = clamp(x, 0, p.inw - 1);
+    y = clamp(y, 0, p.inh - 1);
+    int offset = (y * p.inw + x) * 3;
+    return vec3(float(uint(bottom_blob_data[offset])),
+                float(uint(bottom_blob_data[offset + 1])),
+                float(uint(bottom_blob_data[offset + 2])));
+}
+
+void main()
+{
+    int gx = int(gl_GlobalInvocationID.x);
+    int gy = int(gl_GlobalInvocationID.y);
+
+    if (gx >= p.outw || gy >= p.outh)
+        return;
+
+    bool unit_x = abs(p.src_x - 1.0) < 1e-6;
+    bool unit_y = abs(p.src_y - 1.0) < 1e-6;
+
+    float cx = unit_x ? float(gx) : (float(gx) + 0.5) * p.src_x - 0.5;
+    float cy = unit_y ? float(gy) : (float(gy) + 0.5) * p.src_y - 0.5;
+
+    // Stretch the kernel when minifying so it keeps its low-pass behaviour.
+    float fsx = max(p.src_x, 1.0);
+    float fsy = max(p.src_y, 1.0);
+    float rx = 3.0 * fsx;
+    float ry = 3.0 * fsy;
+
+    int ix0 = unit_x ? gx : int(floor(cx - rx)) + 1;
+    int ix1 = unit_x ? gx : int(floor(cx + rx));
+    int iy0 = unit_y ? gy : int(floor(cy - ry)) + 1;
+    int iy1 = unit_y ? gy : int(floor(cy + ry));
+
+    vec3 acc = vec3(0.0);
+    float wsum = 0.0;
+
+    for (int iy = iy0; iy <= iy1; iy++)
+    {
+        float wy = unit_y ? 1.0 : lanczos((float(iy) - cy) / fsy);
+        if (wy == 0.0) continue;
+
+        vec3 row = vec3(0.0);
+        float rowsum = 0.0;
+        for (int ix = ix0; ix <= ix1; ix++)
+        {
+            float wx = unit_x ? 1.0 : lanczos((float(ix) - cx) / fsx);
+            if (wx == 0.0) continue;
+            row += fetch_pixel(ix, iy) * wx;
+            rowsum += wx;
+        }
+        if (rowsum == 0.0) continue;
+
+        acc += (row / rowsum) * wy;
+        wsum += wy;
+    }
+
+    if (wsum == 0.0) wsum = 1.0;
+    acc /= wsum;
+
+    int offset = (gy * p.outw + gx) * 3;
+    top_blob_data[offset] = uint8_t(uint(clamp(acc.r + 0.5, 0.0, 255.0)));
+    top_blob_data[offset + 1] = uint8_t(uint(clamp(acc.g + 0.5, 0.0, 255.0)));
+    top_blob_data[offset + 2] = uint8_t(uint(clamp(acc.b + 0.5, 0.0, 255.0)));
+}
