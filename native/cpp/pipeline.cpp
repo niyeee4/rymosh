@@ -3,7 +3,7 @@
 // Workflow (mirrors rife-ncnn-vulkan-termux's rife.sh):
 //   probe video -> extract every frame to PNG -> run RIFE x2 passes (or one
 //   arbitrary-timestep pass on v4 models) -> encode PNG sequence at the new
-//   frame rate -> mux the original audio -> write to Movies/rifevulkan.
+//   frame rate -> mux the original audio -> write to Movies/rymosh.
 //
 // FFmpeg 7 shared libraries are provided by the app (arm64-v8a); RIFE inference
 // is the ncnn/Vulkan implementation from nihui/rife-ncnn-vulkan.
@@ -2155,7 +2155,7 @@ extern "C" int rife_run_job(const RifeJobConfig* cfg, RifeProgressFn progress,
     fs::remove_all(temp, ec);
     fs::create_directories(temp, ec);
 
-    // Output path: Movies/rifevulkan/<name>_x<factor>.<ext>, unique if needed.
+    // Output path: Movies/rymosh/<name>_x<factor>.<ext>, unique if needed.
     std::string final_path;
     if (cfg->output_path && cfg->output_path[0]) {
         final_path = cfg->output_path;

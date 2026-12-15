@@ -40,7 +40,7 @@
    - `x2` passes (or one arbitrary-timestep pass on RIFE 4.x) in `tmp/`
    - encode the PNG sequence at `fps × factor`
    - mux the original audio
-   - write `/storage/emulated/0/Movies/rifevulkan/<name>_x<factor>.<ext>`
+   - write `/storage/emulated/0/Movies/rymosh/<name>_x<factor>.<ext>`
 6. Progress events travel C++ → Rust → JNI → Kotlin `StateFlow`.
 
 ## Why two native libraries

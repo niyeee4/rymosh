@@ -18,7 +18,7 @@ class SharedModelTest {
                 outputName = "clip",
                 tempDir = "/cache/job",
                 modelDir = "/files/models/rife-v4.6",
-                outputPath = "/Movies/rifevulkan/clip_x2.mp4",
+                outputPath = "/Movies/rymosh/clip_x2.mp4",
             ),
         )
         listOf(

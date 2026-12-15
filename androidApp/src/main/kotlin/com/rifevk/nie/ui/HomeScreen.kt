@@ -105,7 +105,7 @@ fun HomeScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text("Movies folder access", style = MaterialTheme.typography.titleSmall)
                             Text(
-                                "Allow all files access to save into Movies/rifevulkan. Without it, videos go to the app folder.",
+                                "Allow all files access to save into Movies/rymosh. Without it, videos go to the app folder.",
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }

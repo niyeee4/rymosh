@@ -53,9 +53,9 @@ fun Context.copyVideoToCache(uri: Uri): PickedVideo {
 }
 
 fun outputDirectory(context: Context): File {
-    val public = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "rifevulkan")
+    val public = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "rymosh")
     return if (context.hasAllFilesAccess()) public
-    else File(context.getExternalFilesDir(Environment.DIRECTORY_MOVIES), "rifevulkan")
+    else File(context.getExternalFilesDir(Environment.DIRECTORY_MOVIES), "rymosh")
 }
 
 fun Context.hasAllFilesAccess(): Boolean =

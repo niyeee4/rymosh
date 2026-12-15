@@ -25,6 +25,7 @@ import com.rifevk.nie.core.AudioSource
 import com.rifevk.nie.core.DatamoshEngine
 import com.rifevk.nie.core.NativeBridge
 import com.rifevk.nie.core.queryDisplayName
+import com.rifevk.nie.core.sanitizeFileName
 import com.rifevk.nie.shared.util.Fmt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -1355,16 +1356,23 @@ class TimelineViewModel(application: Application) : AndroidViewModel(application
     private fun exportOutputFile(): File {
         val movies = File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES),
-            "rifevulkan",
+            "rymosh",
         )
         val dir = if (movies.exists() || movies.mkdirs()) {
             movies
         } else {
             getApplication<Application>().getExternalFilesDir(null) ?: getApplication<Application>().filesDir
         }
-        val stamp = java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.US)
-            .format(java.util.Date())
-        return File(dir, "Rymosh_timeline_$stamp.mp4")
+        // Same naming as RIFE: <source name>_<operation>.mp4
+        val source = _state.value.layers
+            .firstOrNull {
+                it.kind == TimelineLayerKind.VIDEO && !it.name.startsWith("Datamosh Preview")
+            }
+            ?.name
+            ?.substringBeforeLast('.')
+            ?.takeIf { it.isNotBlank() }
+            ?: "timeline"
+        return File(dir, "${sanitizeFileName(source)}_datamosh.mp4")
     }
 
     /**

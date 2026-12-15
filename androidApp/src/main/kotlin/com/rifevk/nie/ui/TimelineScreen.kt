@@ -177,8 +177,13 @@ fun TimelineScreen(vm: TimelineViewModel, onBack: () -> Unit) {
     val compDialog = compDialogForced || compDialogManual
 
     // Stop playback/preview when the screen is left or the app goes away.
+    // The export status line is cleared too: it belongs to this screen and
+    // must not linger after going back to the menu.
     DisposableEffect(Unit) {
-        onDispose { vm.pause() }
+        onDispose {
+            vm.pause()
+            vm.clearStatus()
+        }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.pause() }
 

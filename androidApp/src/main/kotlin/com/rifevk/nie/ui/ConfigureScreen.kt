@@ -383,7 +383,7 @@ fun ConfigureScreen(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text("Storage access", style = MaterialTheme.typography.titleSmall)
                                 Text(
-                                    "Allow all files access to write into Movies/rifevulkan.",
+                                    "Allow all files access to write into Movies/rymosh.",
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                             }

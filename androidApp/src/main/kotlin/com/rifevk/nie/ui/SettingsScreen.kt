@@ -282,7 +282,7 @@ fun SettingsScreen(
                 InfoRow(
                     Icons.Rounded.FolderOpen,
                     "Output folder",
-                    "/Movies/rifevulkan",
+                    "/Movies/rymosh",
                 )
                 InfoRow(
                     if (allFiles) Icons.Rounded.CheckCircle else Icons.Rounded.Info,

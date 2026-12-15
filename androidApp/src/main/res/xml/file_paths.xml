@@ -2,6 +2,6 @@
 <paths>
     <cache-path name="cache" path="." />
     <external-files-path name="external_files" path="." />
-    <external-path name="movies" path="Movies/rifevulkan/" />
+    <external-path name="movies" path="Movies/rymosh/" />
     <files-path name="files" path="." />
 </paths>
