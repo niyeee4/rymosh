@@ -217,7 +217,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val baseName = sanitizeFileName(options.outputName)
                 val outputFile = File(outputDir, "${baseName}_x${options.factor}.${picked.video.extension}")
 
-                val tempDir = File(context.cacheDir, "rife-job").apply {
+                val tempDir = File(context.filesDir, "rife-job").apply {
                     deleteRecursively()
                     mkdirs()
                 }
@@ -483,7 +483,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun clearTemp() {
         viewModelScope.launch(Dispatchers.IO) {
+            File(getApplication<Application>().filesDir, "rife-job").deleteRecursively()
             File(getApplication<Application>().cacheDir, "rife-job").deleteRecursively()
+            File(getApplication<Application>().filesDir, "input").deleteRecursively()
             File(getApplication<Application>().cacheDir, "input").deleteRecursively()
         }
     }

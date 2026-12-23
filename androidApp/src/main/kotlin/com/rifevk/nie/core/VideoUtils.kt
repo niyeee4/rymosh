@@ -41,7 +41,9 @@ fun Context.copyVideoToCache(uri: Uri): PickedVideo {
             ?.lowercase(Locale.ROOT)
             ?.takeIf { it in VIDEO_EXTENSIONS } ?: "mp4"
     }
-    val inputDir = File(cacheDir, "input").apply { mkdirs() }
+    // Job inputs live in filesDir: the system may clear cacheDir at any time,
+    // which killed long encodes midway (missing temp files).
+    val inputDir = File(filesDir, "input").apply { mkdirs() }
     val target = File(inputDir, "source.$extension")
     var size = 0L
     resolver.openInputStream(uri)?.use { input ->
